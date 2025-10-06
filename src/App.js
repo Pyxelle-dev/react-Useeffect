@@ -1,23 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from 'react';
+import TitreModifieur from './Components/TitreModifieur';
+import ListePosts from './Components/ListePosts';
 
 function App() {
+  const [count, setCount] = useState(0);
+
+  // useEffect s'exécute après chaque rendu
+  useEffect(() => {
+    console.log('useEffect sans dépendances : à chaque rendu');
+  });
+
+  useEffect(() => {
+  console.log('useEffect avec tableau vide : une seule fois');
+}, []);
+
+  useEffect(() => {
+  console.log(`Le compteur a changé : ${count}`);
+}, [count]);
+
+  useEffect(() => {
+  document.title = 'Bienvenue !';
+}, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Compteur : {count}</h1>
+      <button onClick={() => setCount(count + 1)}>Incrémenter</button>
+
+      <hr />
+
+      <TitreModifieur />
+
+      <hr />
+      
+      <ListePosts />
     </div>
   );
 }
